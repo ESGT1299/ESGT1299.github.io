@@ -26,3 +26,31 @@ figcaption{color:var(--muted);font-size:.9rem;margin-top:12px}.demo-figure a{fon
 .contact .button.secondary{background:transparent;color:var(--accent)}
 @media(max-width:760px){.hero-grid,.case-grid{grid-template-columns:1fr}.hero{padding:44px 0 56px}.hero h1{font-size:clamp(2.65rem,10vw,4rem)}.portrait{max-width:280px;justify-self:start}.project{padding:22px}.brand{font-size:1rem}nav{gap:12px}nav ul{gap:8px 18px}nav a{min-height:44px;display:inline-flex;align-items:center}h2{overflow-wrap:break-word}}
 @media print{header,.actions,footer,.contact{display:none}.hero,.section{padding:24px 0;background:white;color:#17243a}.hero h1 span,.hero .lead,.hero .kicker{color:#17243a}.portrait{max-width:180px;box-shadow:none}.wrap{width:100%}.project{break-inside:avoid}.hero-grid{grid-template-columns:2fr 1fr}a{color:#17243a}}
+
+/* Recruiting page refinements: a clear proof hierarchy and stable small layouts. */
+nav ul a{display:inline-flex;align-items:center;min-height:44px}
+.hero h1{overflow-wrap:anywhere;text-wrap:balance}
+.hero-grid > *, .intro-grid > *, .case-grid > *, .strip .wrap > *{min-width:0}
+.hero .lead{max-width:54ch}
+.portrait{border-radius:12px}
+.project{border-radius:12px;border-top:3px solid var(--accent)}
+.project .project-label{color:var(--accent);margin-bottom:10px}
+.project-links a,.historical-link{padding-block:6px}
+.case-grid{margin:0 0 24px;gap:20px}
+.case-grid article{background:#f7fafb;border:1px solid var(--line);padding:22px;border-radius:10px}
+.case-primary{background:var(--accent);border-color:var(--accent);color:white}
+.demo-figure{max-width:850px;padding:16px;background:#f7fafb;border:1px solid var(--line);border-radius:10px}
+.demo-caption{margin:0 0 12px}
+.historical-link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
+.skip:focus-visible{color:var(--ink)}
+@media(max-width:760px){
+ .hero h1{font-size:clamp(2.3rem,9.5vw,3.8rem)}
+ nav ul{column-gap:14px;row-gap:0}
+ nav{gap:6px}
+ .case-grid article{padding:16px}
+ .demo-figure{padding:12px}
+}
+@media print{
+ .skip{display:none}
+ .case-primary{color:#17243a;background:white;border-color:#17243a}
+}
