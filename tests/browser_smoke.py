@@ -26,12 +26,29 @@ def main():
                     page.locator("h1").first.wait_for(state="visible")
                     page.evaluate("Promise.all(Array.from(document.images, i => { i.loading = 'eager'; return i.decode(); }))")
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, path, "horizontal overflow")
+                    page.keyboard.press("Tab")
+                    assert page.evaluate("document.activeElement.matches('.skip')"), (width, path, "keyboard skip link")
+                    page.keyboard.press("Enter")
+                    assert page.evaluate("document.activeElement.id === 'main'"), (width, path, "skip link focus")
                     assert page.evaluate("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)"), path
                 page.goto(base + "/", wait_until="load")
-                page.locator('a[href="#work"]').first.click()
+                page.get_by_role("link", name="See selected work").click()
                 assert page.evaluate("location.hash") == "#work"
+                first_summary = page.locator(".project summary").first
+                first_summary.click()
+                assert first_summary.locator("..").get_attribute("open") is not None
+                page.get_by_role("link", name="Read the risk case study").click()
+                assert page.evaluate("location.hash") == "#case-study"
+                assert page.get_by_role("link", name="Review the tested risk methodology").is_visible()
+                assert page.get_by_text("Historical Tableau demo.", exact=True).is_visible()
                 page.locator('a[href="cv.html"]').first.click()
                 assert page.url.endswith("/cv.html")
+                page.evaluate("window.print = () => { window.cvPrintRequested = true; }")
+                page.get_by_role("button", name="Print / Save as PDF").click()
+                assert page.evaluate("window.cvPrintRequested === true")
+                with page.expect_download() as download:
+                    page.get_by_role("link", name="Download HTML").click()
+                assert download.value.suggested_filename.endswith(".html")
                 assert not errors, errors
                 print(f"PASS: {width}x{height}, home and CV, images, navigation and overflow")
                 page.close()
